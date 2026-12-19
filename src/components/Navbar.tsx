@@ -1,58 +1,72 @@
-"use client";
-
-import React from 'react';
-import { Shield, Menu, X } from 'lucide-react';
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import Logo from "./Logo";
+import { nav } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
-      <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-2 group cursor-pointer">
-          <Shield className="w-8 h-8 text-primary group-hover:rotate-12 transition-transform duration-300" />
-          <span className="text-xl font-bold tracking-tighter uppercase italic">
-            Lanka <span className="text-primary">Inc.</span>
-          </span>
-        </div>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        scrolled || open ? "border-b border-border/70 bg-background/80 backdrop-blur-xl" : "border-b border-transparent",
+      )}
+    >
+      <div className="container mx-auto flex h-16 items-center justify-between px-6 md:h-20">
+        <Logo />
 
-        <div className="hidden md:flex items-center gap-8">
-          {["Products", "Innovation", "Legacy", "Strategic", "Contact"].map((item) => (
-            <a 
-              key={item} 
-              href={`#${item.toLowerCase()}`} 
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-            >
-              {item}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              {item.label}
             </a>
           ))}
-          <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary hover:text-black rounded-full px-6">
-            Secure Portal
-          </Button>
-        </div>
+          <a
+            href="#contact"
+            className="rounded-full border border-primary/40 px-5 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            Get in touch
+          </a>
+        </nav>
 
-        <button className="md:hidden text-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X /> : <Menu />}
+        <button
+          type="button"
+          className="-mr-2 p-2 text-foreground md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {isMenuOpen && (
-        <div className="md:hidden bg-background border-b border-white/5 p-6 space-y-4">
-          {["Products", "Innovation", "Legacy", "Strategic", "Contact"].map((item) => (
-            <a 
-              key={item} 
-              href={`#${item.toLowerCase()}`} 
-              className="block text-lg font-medium"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {item}
+      {open && (
+        <nav className="border-t border-border/70 px-6 pb-6 pt-2 md:hidden" aria-label="Mobile">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block border-b border-border/50 py-4 text-base">
+              {item.label}
             </a>
           ))}
-          <Button className="w-full bg-primary text-black rounded-full">Secure Portal</Button>
-        </div>
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="mt-6 block rounded-full bg-primary py-3 text-center font-medium text-primary-foreground"
+          >
+            Get in touch
+          </a>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 };
 

@@ -1,55 +1,43 @@
-"use client";
+import { Link } from "react-router-dom";
+import Logo from "./Logo";
+import T from "./Placeholder";
+import { nav, site } from "@/content/site";
 
-import { Shield } from 'lucide-react';
-
-const Footer = () => {
-  return (
-    <footer className="py-20 border-t border-white/5 bg-secondary/30">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <Shield className="w-8 h-8 text-primary" />
-              <span className="text-2xl font-black uppercase italic tracking-tighter">
-                Lanka <span className="text-primary">Inc.</span>
-              </span>
-            </div>
-            <p className="text-muted-foreground max-w-md text-lg">
-              Redefining global security through the convergence of mythical strategic doctrines and frontier defense technology.
-            </p>
-          </div>
-          
-          <div>
-            <h4 className="font-bold mb-6 uppercase tracking-widest text-xs text-primary">Divisions</h4>
-            <ul className="space-y-4 text-muted-foreground">
-              <li className="hover:text-white cursor-pointer transition-colors">Aerial Dominance</li>
-              <li className="hover:text-white cursor-pointer transition-colors">Quantum Stealth</li>
-              <li className="hover:text-white cursor-pointer transition-colors">Orbital Defense</li>
-              <li className="hover:text-white cursor-pointer transition-colors">Cyber Warfare</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-6 uppercase tracking-widest text-xs text-primary">Connect</h4>
-            <ul className="space-y-4 text-muted-foreground">
-              <li className="hover:text-white cursor-pointer transition-colors">Intelligence Briefings</li>
-              <li className="hover:text-white cursor-pointer transition-colors">Careers</li>
-              <li className="hover:text-white cursor-pointer transition-colors">Press Room</li>
-              <li className="hover:text-white cursor-pointer transition-colors">Investor Relations</li>
-            </ul>
-          </div>
+const Footer = () => (
+  <footer className="border-t border-border/70">
+    <div className="container mx-auto px-6 py-14">
+      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Logo />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">{site.description}</p>
         </div>
-
-        <div className="pt-10 border-t border-white/5 flex flex-col md:row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>© 2024 Lanka Incorporated. All Strategic Rights Reserved.</p>
-          <div className="flex gap-8">
-            <span className="hover:text-primary cursor-pointer transition-colors">Privacy Protocol</span>
-            <span className="hover:text-primary cursor-pointer transition-colors">Security Standards</span>
-          </div>
+        <div>
+          <h3 className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Company</h3>
+          <ul className="space-y-3 text-sm">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={`/${item.href}`} className="text-foreground/80 transition-colors hover:text-primary">{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Contact</h3>
+          <ul className="space-y-3 text-sm text-foreground/80">
+            <li>
+              <a href={`mailto:${site.email.text}`} className="transition-colors hover:text-primary"><T value={site.email} /></a>
+            </li>
+            <li><T value={site.location} /></li>
+          </ul>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 flex flex-col gap-4 border-t border-border/70 pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <Link to="/privacy" className="transition-colors hover:text-primary">Privacy</Link>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
